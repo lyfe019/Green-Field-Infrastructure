@@ -1,0 +1,2 @@
+# Prerequisites
+Windows Git Bash, Git, Azure CLI, Terraform >=1.9, SSH client, Azure subscription with resource creation and role assignment permissions. Check `az version`, `terraform version`, `git --version`, `ssh -V`. Verify East US 2 quota and Standard_B1s availability using `az vm list-skus --location eastus2 --size Standard_B1s --all -o table`. Set a budget alert; alerts do not stop charges. Generate an SSH key using `ssh-keygen -t rsa -b 4096 -f ~/.ssh/greenfield_lab` only if it does not already exist.

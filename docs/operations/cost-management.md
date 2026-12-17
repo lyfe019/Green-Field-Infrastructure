@@ -1,0 +1,2 @@
+# Cost management
+VM compute, disk, public IP, private endpoint and storage can incur charges. Review Azure pricing and budget alerts before deployment. Deallocate idle VM with `az vm deallocate -g rg-greenfield-prod -n vm-greenfield-mgmt`; restart with `az vm start -g rg-greenfield-prod -n vm-greenfield-mgmt`. Deallocation does not eliminate all costs. Destroy the lab after evidence collection if no longer needed.

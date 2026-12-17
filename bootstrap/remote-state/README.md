@@ -1,0 +1,2 @@
+# Independent state bootstrap
+This optional Terraform bootstrap replaces the handbook's Azure CLI bootstrap. Use the same CLI authentication. Run `terraform init`, `terraform fmt`, `terraform validate`, `terraform plan -out=bootstrap.tfplan -var="state_account_name=YOUR_UNIQUE_NAME"`, review, then `terraform apply bootstrap.tfplan`. Wait for role propagation. Keep this root's local state securely and separately. Do not destroy while workload state uses this account. See [migration](../../docs/operations/state-management.md).

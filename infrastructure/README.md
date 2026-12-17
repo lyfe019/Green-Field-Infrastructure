@@ -1,0 +1,2 @@
+# Terraform root module
+Files are grouped by concern; Terraform loads all `.tf` files together. See [deployment guide](../docs/deployment/deployment-guide.md). `terraform init` generates the real `.terraform.lock.hcl`; commit it after initialization. No fabricated lock file is supplied. Variables are documented in `variables.tf`; outputs expose management and storage connectivity details. Do not commit actual tfvars or state.
