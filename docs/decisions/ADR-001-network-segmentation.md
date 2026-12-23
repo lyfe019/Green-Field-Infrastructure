@@ -1,12 +1,17 @@
-# ADR-001: Network segmentation
+# ADR 001 · Network segmentation
 
-Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
+**Decision adopted for GreenField** · [Implementation](../../infrastructure/network.tf) · [Verification T03](../testing/test-plan.md)
 
-## Context
-Workloads have distinct trust boundaries.
+## How much isolation does the first release need?
 
-## Decision
-Use four /24 subnets within one /16 VNet.
+I assigned web, application, database and management traffic to four /24 subnets in one /16 VNet. The same address map drives subnet creation and security rules.
 
-## Consequences and alternatives
-More policies to manage than a flat subnet; preserves expansion space.
+## Alternatives considered
+
+A flat network would leave fewer places to apply policy. Separate VNets would add peering and DNS administration before the teams need independent routing.
+
+## Consequence and review point
+
+Subnet policy depends on correct placement. I would review address overlap and ownership before introducing peering or a second environment.
+
+[All architecture decisions](README.md)

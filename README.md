@@ -1,49 +1,39 @@
-# GreenField Agriculture Technologies · Azure infrastructure
+# GreenField | Azure infrastructure with Terraform
 
-**Terraform 1.9+ · AzureRM 4.81.0 · East US 2**  
-[Five architecture drawings](diagrams/README.md) · [Practical handbook](handbook/GreenField-Terraform-Handbook.pdf) · [Verification results](docs/testing/verification-results.md)
+**Giovanni Amanam Udoaka** · Cloud Infrastructure Engineer · Independent case study
 
-GreenField is a simulated agricultural technology company in Lagos with 45 employees and about 2,000 customers. Farmers, distributors and retailers need a common place to manage records as the business expands across West Africa.
+[Engineering case study (PDF)](handbook/GreenField-Azure-Infrastructure-Case-Study.pdf) · [Architecture drawings](diagrams/README.md) · [Terraform implementation](infrastructure/README.md) · [Test evidence](evidence/README.md)
 
-Manual server setup left GreenField with inconsistent network access and files tied to individual machines. This project defines a repeatable Azure foundation with separate network policies for each tier and private access to shared business files.
+GreenField is a simulated agricultural supply chain company in Lagos. Its business records were tied to individual servers, and a flat network left the database exposed to more systems than necessary. I designed an Azure foundation around two requirements. Replacing a server should leave business files intact, and a web server should have no direct database connection.
 
-## Architecture
+I wrote the Terraform for the network, management host and storage account, defined the access rules, and built six offline tests. I also separated state storage from the infrastructure it manages.
 
-![A trusted administrator connects to a management VM. A private endpoint links the VM to Blob Storage. The three workload subnets are reserved.](diagrams/infrastructure-architecture.svg)
+![GreenField architecture showing the management VM, private Blob endpoint, DNS zone and reserved workload subnets](diagrams/infrastructure-architecture.svg)
 
-- **Administration.** One public IPv4 address specified as a /32 can initiate SSH to the Ubuntu VM. The VM accepts a key and uses a system-assigned identity for Azure access.
-- **Network.** Four /24 subnets share one /16 VNet. Eight TCP allow rules and four catch-all inbound denies govern the subnet hosts. The web, application and database subnets contain no servers.
-- **Storage.** A private DNS zone resolves the Blob hostname to the endpoint in the management subnet. Three containers hold product images, business documents and delivery records. Public network access defaults to off.
-- **State.** The workload root starts with local state. An independent bootstrap can create the backend for a subsequent migration.
+## Engineering decisions
 
-## What has been checked
+| Constraint | My implementation | Trade-off |
+|---|---|---|
+| Only the application tier needs database access on TCP 5432 | [Subnet security groups](docs/architecture/security-design.md) allow the application subnet and deny unmatched inbound traffic | Subnet membership becomes a trust boundary. Future hosts need placement review. |
+| Business files must survive VM replacement | [Three private Blob containers](docs/architecture/storage-design.md) use a private endpoint, linked DNS and a VM identity | The identity can modify all three containers. Separate workload identities would narrow that scope. |
+| Administration needs a reachable diagnostic host | [One Ubuntu VM](docs/decisions/ADR-006-management-vm.md) accepts key-based SSH from one trusted IPv4 address | The public IP remains exposed to the permitted source. A private access service is the next hardening step. |
+| Workload teardown must preserve remote state | [A separate Terraform root](bootstrap/remote-state/README.md) owns the optional backend | Its state needs independent custody and recovery procedures. |
 
-The original exercise recorded a Resource Group apply. The revised repository passed formatting and six offline Terraform tests on the input variables and network rules. The [verification register](docs/testing/verification-results.md) distinguishes these checks from provider validation and live deployment. No Azure resources were changed during this revision.
+## Implementation and verification
 
-## Start here
+The [configuration](docs/architecture/resource-inventory.md) defines **37 managed instances** in East US 2 and four more in the optional backend. Web, application and database subnets reserve space for future services. The only VM defined is the management host.
 
-Read the [deployment guide](docs/deployment/deployment-guide.md) **before initializing an existing deployment**. Reuse the state that owns the Resource Group. A new state with the same resource names can cause conflicts.
+**Six offline tests passed.** They check the address plan, the eight inbound allows, changes to the trusted administrator address, private storage defaults and invalid inputs. [Test definitions](tests/offline/network.tftest.hcl) · [Execution log](evidence/local/2026-12-23-offline.txt)
 
-For local checks, install Terraform and run these commands from the repository root in Bash.
+The original deployment record covers the resource group alone. Both Terraform roots initialized with AzureRM 4.81.0. The local runtime blocked the provider socket during validation, so full provider validation and live traffic checks remain unverified. [Verification report](docs/testing/verification-results.md)
 
-```bash
-terraform fmt -check -recursive
-bash scripts/test-offline.sh
-```
+## Technical review
 
-The tests run in a temporary directory without Azure credentials. For the full configuration, see [prerequisites](docs/deployment/prerequisites.md) and [Azure CLI sign-in](docs/deployment/azure-authentication.md). Review all planned actions and costs before deploying.
+- [Business requirements](docs/business/requirements.md) connect each design objective to a verification method.
+- [Seven architecture decisions](docs/decisions/README.md) explain the options I considered and when I would revisit them.
+- [GitHub Actions](.github/workflows/terraform-validation.yml) separates configuration checks from deployment. The workflow has no apply stage.
+- [Operations](docs/deployment/deployment-guide.md) covers state ownership, rollout and [cost controls](docs/operations/cost-management.md).
 
-## Project guide
+**Stack** · Microsoft Azure, Terraform, AzureRM, Azure CLI, Ubuntu, Bash, GitHub Actions
 
-| Question | Where to look |
-|---|---|
-| What does GreenField need? | [Company](docs/business/company-overview.md) · [Business problems](docs/business/business-problems.md) · [Requirements](docs/business/requirements.md) |
-| What does the design include? | [Overview](docs/architecture/architecture-overview.md) · [Network](docs/architecture/network-design.md) · [Security](docs/architecture/security-design.md) · [Storage](docs/architecture/storage-design.md) · [Inventory](docs/architecture/resource-inventory.md) |
-| Why these choices? | [Seven architecture decisions](docs/decisions/README.md) |
-| How do I deploy it? | [Terraform root](infrastructure/README.md) · [Deployment](docs/deployment/deployment-guide.md) · [Remote state](docs/operations/state-management.md) |
-| How do I verify it? | [Test plan](docs/testing/test-plan.md) · [Results](docs/testing/verification-results.md) · [Evidence](evidence/README.md) |
-| How do I operate or remove it? | [Costs](docs/operations/cost-management.md) · [Troubleshooting](docs/operations/troubleshooting.md) · [Teardown](docs/deployment/teardown-guide.md) |
-
-The application, database engine, high availability, disaster recovery and comprehensive egress controls are outside this lab. The `production` tag identifies the simulated environment.
-
-**Giovanni Amanam Udoaka** · [Engineering portfolio](https://solutionworld.site.je/)
+[Giovanni Amanam Udoaka · Engineering portfolio](https://solutionworld.site.je/)

@@ -1,6 +1,10 @@
-# Verification results · 23 December 2026
+# Verification report · 23 December 2026
 
-## Repository checks
+**Six tests passed in the isolated Terraform configuration.** I verified address allocation, ingress policy, changes to the trusted source and invalid input handling. The tests also check that public storage access defaults to disabled.
+
+During full validation, both roots failed at provider startup. The runtime denied creation of a local Unix socket. This prevented schema loading before any live infrastructure check. I retained the diagnostic output and separated provider-independent tests from the full validation workflow.
+
+## Recorded checks
 
 | Check | Outcome | Evidence |
 |---|---|---|
@@ -17,7 +21,7 @@ The success message for the offline module applies only to variables and local e
 | ID | Status | Evidence or reason |
 |---|---|---|
 | T01 | Blocked after initialization | The local runtime denied the provider's Unix socket in both roots. Terraform could not load its schema. [Details](../../evidence/local/2026-12-23-provider.txt) · [CI workflow](../../.github/workflows/terraform-validation.yml) |
-| T02 | Historical apply only | [Original exercise](../../evidence/deployment/README.md) recorded one addition. No current state or CLI comparison was available |
+| T02 | Historical apply only | [Deployment history](../../evidence/deployment/README.md) recorded one addition. No current state or CLI comparison was available |
 | T03–T04 | No live observations | HCL checks cover address ranges and rule definitions. No live subnet or NSG inventory was supplied |
 | T05–T08 | No live observations | Requires the VM, authorized clients and a deployed endpoint. See [connectivity checks](../../evidence/connectivity-tests/README.md) |
 | T09 | No convergence plan | Requires current state and Azure access |

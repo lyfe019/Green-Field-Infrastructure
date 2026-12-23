@@ -1,6 +1,8 @@
-# Terraform resource inventory
+# Resource inventory and creation order
 
-The workload root declares 16 resource blocks. Expanding their current collections yields **37 managed instances**. This count describes the configuration. Existing state determines the changes in a plan.
+I used 16 resource blocks to describe 37 workload instances. The dependency graph captures two important constraints. The management NIC waits for subnet security, and the Blob role assignment needs both the storage account and the VM identity.
+
+The figures below count managed addresses in the configuration. Actual plan additions depend on the selected state.
 
 ![Terraform resource dependencies](../../diagrams/terraform-dependencies.svg)
 

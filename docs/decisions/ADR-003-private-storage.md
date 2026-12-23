@@ -1,12 +1,17 @@
-# ADR-003: Private storage
+# ADR 003 · Private business storage
 
-Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
+**Decision adopted for GreenField** · [Implementation](../../infrastructure/storage.tf) · [Verification T06–T08](../testing/test-plan.md)
 
-## Context
-Business files must not be publicly accessible.
+## How can a replacement VM reach business records securely?
 
-## Decision
-Use Blob private endpoint, linked DNS and identity-based access.
+I chose a Blob private endpoint, linked private DNS and a system-assigned VM identity. I disabled public network access by default and disabled shared keys.
 
-## Consequences and alternatives
-Extra endpoint cost and DNS complexity versus public service access.
+## Alternatives considered
+
+Public endpoint restrictions could reduce the number of networking resources. Private Link gives the client an internal destination and keeps the usual service hostname.
+
+## Consequence and review point
+
+The endpoint adds cost and a DNS dependency. Account-wide access is broader than a future application needs. I would assign separate identities and container scopes as services arrive.
+
+[All architecture decisions](README.md)

@@ -1,23 +1,23 @@
-# Deploying GreenField
+# Release controls for the workload
 
-The repository already contains the complete workload. The [handbook](../../handbook/GreenField-Terraform-Handbook.pdf) builds the same design incrementally. Use one workflow.
+I separated validation from changes to Azure. The [GitHub workflow](../../.github/workflows/terraform-validation.yml) performs checks only. An operator reviews a saved plan against the correct subscription and state before an apply.
 
-## 1. Establish who owns the existing resources
+## State ownership
 
-Complete the [prerequisites](prerequisites.md) and [Azure sign-in](azure-authentication.md). Check the selected subscription and run the following read-only command.
+The historical record identifies one resource group. The first release risk is conflicting ownership if the original state is still active. The following read-only check assumes the [required tools](prerequisites.md) and [operator identity](azure-authentication.md).
 
 ```bash
 az group exists --name rg-greenfield-prod
 ```
 
 - **New environment.** If the group does not exist and there is no state to recover, proceed with the default local backend.
-- **Existing environment.** The original exercise reported creating this group. If it exists, locate the state that manages it. Back it up securely outside Git and stop changes from the old directory. For local state, bring the matching state and reviewed lock file into the workload directory. For remote state, configure that same backend and workspace before initialization. Confirm the selected subscription, state addresses and actual resource IDs. Resolve any missing ownership records before applying.
+- **Existing environment.** The historical record identifies this group. If it exists, locate the state that manages it. Back it up securely outside Git and stop changes from the old directory. For local state, bring the matching state and reviewed lock file into the workload directory. For remote state, configure that same backend and workspace before initialization. Confirm the selected subscription, state addresses and actual resource IDs. Resolve any missing ownership records before applying.
 
 If a previously tracked resource has disappeared unexpectedly, investigate before recreating it. Avoid a second state managing the same group.
 
-## 2. Prepare local inputs
+## Environment inputs
 
-From the repository root, run the offline checks, enter the module and create an input file only if one does not already exist.
+The local preparation block runs from the repository root and preserves any existing input file.
 
 ```bash
 bash scripts/test-offline.sh
@@ -35,7 +35,7 @@ az storage account check-name --name "$ACCOUNT" --query nameAvailable -o tsv
 
 A new name must be available. An account already managed by this state should instead be verified by resource ID. Adjust the key check for a custom path.
 
-## 3. Validate and review
+## Plan review
 
 ```bash
 terraform init
@@ -53,9 +53,9 @@ terraform show greenfield.tfplan
 
 The configuration defines 37 managed instances. A clean initial plan would normally add 37. A matching state that already tracks only the unchanged group would normally add 36. Treat the actual plan as authoritative. Stop on unexplained deletes, replacements, public exposure or scope changes.
 
-## 4. Apply only the reviewed plan
+## Approved execution
 
-Deployment incurs charges. Run this block only after approving the displayed actions.
+Deployment incurs charges. The operator executes only the approved saved plan and compares the resulting inventory with the architecture.
 
 ```bash
 terraform apply greenfield.tfplan
@@ -63,4 +63,4 @@ terraform output
 bash ../scripts/verify-infrastructure.sh
 ```
 
-Follow the [verification plan](../testing/test-plan.md). Save redacted results only. Review [state migration](../operations/state-management.md) and the [teardown procedure](teardown-guide.md) before closing the lab.
+Follow the [verification plan](../testing/test-plan.md). Save redacted results only. Review [state migration](../operations/state-management.md) and the [teardown procedure](teardown-guide.md) before retiring the environment.

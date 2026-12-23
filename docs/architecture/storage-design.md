@@ -1,13 +1,19 @@
-# Private Blob Storage
+# Private access to business records
 
-The business account stores product images, business documents and delivery records separately from the VM. It uses Standard LRS, TLS 1.2 or later, private containers, versioning and seven-day soft deletion for blobs and containers. Shared keys and anonymous access are disabled. The public network setting defaults to disabled.
+The design separates the lifetime of business files from the lifetime of the host. I defined three private containers, `product-images`, `business-documents` and `delivery-records`, in a Standard LRS account.
 
-![Private DNS, HTTPS path and VM identity permissions](../../diagrams/private-storage-access.svg)
+![DNS resolution, private HTTPS connection and identity authorization](../../diagrams/private-storage-access.svg)
 
-1. The VM resolves the account's normal Blob hostname. The VNet link makes the private zone visible and the endpoint zone group maintains the A record.
-2. The client connects over TCP 443 to the endpoint in the management subnet. The endpoint targets the Blob service. The storage account itself sits outside the VNet.
-3. The VM obtains a token through its system-assigned identity. The account-level Storage Blob Data Contributor role permits access across all three containers. Limit scope further if workloads need different permissions.
+## Three controls on a single request
 
-Terraform creates the containers through the Resource Manager API using `storage_account_id`. The operator's deployment permissions and the VM's data access are separate. Use [T06–T08](../testing/test-plan.md) to distinguish DNS, authorization and network restrictions. Retention does not replace independent backup.
+1. **Name resolution.** The VNet link exposes the private zone to the VM. The endpoint zone group maintains the A record. Clients keep the normal Blob hostname.
+2. **Network path.** The private address belongs to the management subnet. HTTPS reaches the Blob service through Private Link. The account defaults to disabled public network access.
+3. **Authorization.** The VM’s system-assigned identity has Storage Blob Data Contributor at account scope. Shared keys and anonymous access are disabled. Terraform uses the account resource ID to create containers through the Resource Manager API.
 
-References include [Azure private endpoints for Storage](https://learn.microsoft.com/en-us/azure/storage/common/storage-private-endpoints) and the [AzureRM container resource](https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/storage_container).
+The account enforces a minimum of TLS 1.2. Versioning and seven-day retention for deleted blobs and containers offer short-term recovery. A production recovery objective would also require independent backups and restore testing.
+
+## Trade-off
+
+One account-level role gives the diagnostic VM read, write and delete privileges across all three containers. I would separate the future services by identity and scope each role to its required container. [T06–T08](../testing/test-plan.md) isolate DNS, data access and public network denial.
+
+[Storage implementation](../../infrastructure/storage.tf) · [Azure Private Link reference](https://learn.microsoft.com/en-us/azure/storage/common/storage-private-endpoints) · [Container provider reference](https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs/resources/storage_container)

@@ -1,14 +1,13 @@
-# Screenshot evidence register
+# Azure portal evidence
 
-The supplied material contains no live portal screenshots. Use the following capture list for an authorized deployment. The SVGs document the design and cannot establish deployment.
+The five [architecture diagrams](../../diagrams/README.md) describe design intent. The available project records contain no live Azure portal captures. I keep this distinction explicit because a diagram cannot establish which policies Azure currently enforces.
 
-| Test | Capture | What the reviewer should see |
-|---|---|---|
-| T02 | Resource Group overview | Group name, region and tags |
-| T03 | VNet subnet list | All four CIDRs and associated NSGs |
-| T04 | Network security rules | Sources, destinations, priorities and actions. Mask the administrator IP |
-| T06 | Blob private endpoint and DNS | Approved connection and DNS record matching the endpoint |
-| T08 | Storage networking | Disabled public network access |
-| T09 | Terraform terminal | Apply summary and subsequent no-change plan summary |
+| Test | Evidence that would support the finding |
+|---|---|
+| T02 | Resource group name, region and tags alongside the matching state address |
+| T03–T04 | Four subnet associations and the effective inbound rules for the selected interface |
+| T06 | Approved private endpoint and DNS record matching its assigned address |
+| T08 | Storage network setting paired with an authorized external test |
+| T09 | Reviewed apply summary followed by a no-change plan |
 
-Crop account identifiers, user details, IPs where sensitive, endpoints for unrelated systems and all credentials before sharing. Do not include a full terminal transcript or state file.
+Any published captures must exclude credentials, personal details, sensitive addresses, account identifiers and unrelated resources. [Available evidence](../README.md)

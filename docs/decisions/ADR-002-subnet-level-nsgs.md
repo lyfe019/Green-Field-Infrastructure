@@ -1,12 +1,17 @@
-# ADR-002: Subnet-level NSGs
+# ADR 002 · Subnet security groups
 
-Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
+**Decision adopted for GreenField** · [Implementation](../../infrastructure/security.tf) · [Verification T04 and T11](../testing/test-plan.md)
 
-## Context
-Default VNet routing permits reachability.
+## Where should the default inbound decision live?
 
-## Decision
-Use one NSG per subnet with explicit inbound allow and deny rules.
+I attached one NSG to each subnet and applied an explicit priority-4000 deny after the permitted TCP flows. This gives a newly attached host the policy of its tier.
 
-## Consequences and alternatives
-More rules than a shared NSG; clearer tier-specific policy.
+## Alternatives considered
+
+A single shared NSG would tie every change to the same rule set. Per-NIC policy would multiply the number of associations as hosts are added.
+
+## Consequence and review point
+
+A tier-wide permission extends to all matching hosts. I would narrow membership or introduce workload-specific controls where services in the same tier have different trust requirements.
+
+[All architecture decisions](README.md)

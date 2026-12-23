@@ -1,5 +1,13 @@
-# Editing the drawings
+# Architecture source files
 
-Open a .drawio file in diagrams.net using **File → Open From → Device**. Each file contains one 1440 × 900 page. Text, service icons, boxes and connectors are individual objects. Select related objects together when moving a complete service. The icons are embedded.
+I maintain a diagrams.net source alongside each published SVG. Each file contains a 1440 × 900 page with individual labels, shapes and connectors. The embedded Azure icons keep the diagrams portable.
 
-After editing, export the whole page as SVG at 100% with a solid background. Keep simple text labels and embedded images. Preserve the matching base name in the parent directory and check the README rendering. Review the [design documents](../../docs/architecture/architecture-overview.md) and handbook appendix for corresponding changes.
+| Editable source | What changes would affect this view? |
+|---|---|
+| [Infrastructure](infrastructure-architecture.drawio) | Resource ownership, administrative entry or service placement |
+| [Topology](network-topology.drawio) | CIDR assignments, network interfaces or NSG associations |
+| [Security](network-security.drawio) | Rule source, destination, protocol, port or priority |
+| [Storage](private-storage-access.drawio) | DNS, private endpoint or role scope |
+| [Dependencies](terraform-dependencies.drawio) | Resource references, collection sizes or explicit dependencies |
+
+The [published diagrams](../README.md) use the same base names. Full-page SVG exports preserve the background and embedded icons. Titles and descriptions carry the meaning of each diagram into accessible views.

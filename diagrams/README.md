@@ -1,6 +1,6 @@
-# GreenField architecture drawings
+# GreenField | Architecture in five views
 
-Each figure is a standalone vector drawing with searchable text, an accessible title and a description. The figures describe the Terraform configuration as of 23 December 2026. They do not represent an Azure deployment capture.
+I use these drawings to explain different aspects of the same Terraform configuration. The first establishes service boundaries. The next three show how network placement, ingress rules and identity shape a request. The final drawing shows which resources Terraform must create first.
 
 | View | Read the diagram | Edit the source |
 |---|---|---|
@@ -10,7 +10,7 @@ Each figure is a standalone vector drawing with searchable text, an accessible t
 | 04 · Name resolution, HTTPS and identity | [Private storage access](private-storage-access.svg) | [Draw.io](source/private-storage-access.drawio) |
 | 05 · Resource references and explicit dependencies | [Terraform dependencies](terraform-dependencies.svg) | [Draw.io](source/terraform-dependencies.drawio) |
 
-For a printable set, see pages 20–24 of the [practical handbook](../handbook/GreenField-Terraform-Handbook.pdf). See the [source notes](source/README.md) for editing guidance.
+Pages 2–6 of the [engineering case study](../handbook/GreenField-Azure-Infrastructure-Case-Study.pdf) pair each drawing with a design decision. [Source files](source/README.md)
 
 Service icons come from the [Microsoft Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/icons/). Microsoft retains rights in its icons. The diagrams use them to identify Azure services.
 

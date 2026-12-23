@@ -1,9 +1,12 @@
-# Migrating workload state
+# State continuity and recovery
 
-Start with a verified local workload state. For an existing remote backend use its current settings. The migration below is for moving local state once.
+I chose a separate storage account for the backend because the business account belongs to the workload it would otherwise track. The migration criteria are identical resource addresses, an accessible remote state blob and a zero-change plan.
 
-1. Create the [separate state store](../../bootstrap/remote-state/README.md) or use the CLI method in the handbook. Check that the dedicated account and private container exist and the selected operator has Blob access.
-2. Close other writers. From `infrastructure/`, capture the baseline in a private directory outside the repository. Restrict Windows folder permissions as appropriate.
+## Migration controls
+
+The operator must hold exclusive write access during migration. A verified local state, the [independent backend](../../bootstrap/remote-state/README.md) and appropriate Blob permissions are prerequisites. Existing remote state remains with its current backend until ownership is reconciled.
+
+The baseline below runs from `infrastructure/` and keeps state outside the repository. Access restrictions on Windows also depend on folder permissions.
 
 ```bash
 umask 077
@@ -20,7 +23,9 @@ az storage blob exists --account-name "$STATE_ACCOUNT" --container-name tfstate 
   --name greenfield-prod.tfstate --auth-mode login --query exists -o tsv
 ```
 
-3. A new destination should return false. Stop on an error or an existing blob and reconcile the destination. Uncomment only the Terraform block in [backend.tf](../../infrastructure/backend.tf). Review the destination before confirming the copy.
+## Destination check
+
+A new destination should return false. Stop on an error or an existing blob and reconcile the destination. Uncomment only the Terraform block in [backend.tf](../../infrastructure/backend.tf). Review the destination before confirming the copy.
 
 ```bash
 terraform init -migrate-state \
@@ -32,6 +37,8 @@ diff -u "$BACKUP/before.txt" "$BACKUP/after.txt"
 terraform plan -detailed-exitcode
 ```
 
-4. Expect identical addresses and exit code 0. Confirm the remote blob exists. Retain the secure backup. If anything differs, stop writes and investigate the selected workspace, subscription and state lineage. Avoid forced state pushes or overwriting a destination that has received newer changes.
+## Acceptance and recovery
+
+The expected result is an empty difference and exit code 0. Confirm the remote blob exists. Retain the secure backup. If anything differs, stop writes and investigate the selected workspace, subscription and state lineage. Avoid forced state pushes or overwriting a destination that has received newer changes.
 
 The backend uses Entra ID and blob lease locking. Its network settings are independent of the business account. Limit access to trusted clients where practical. Retain the backend until all dependent workloads and retention obligations are resolved.

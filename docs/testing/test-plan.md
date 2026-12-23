@@ -1,6 +1,8 @@
-# Verification plan
+# Verification design
 
-Run the offline checks first. Follow the [deployment guide](../deployment/deployment-guide.md) for a live lab. Preserve evidence privately before sanitizing it.
+I coupled each claim with an observable result. The [offline tests](../../tests/offline/network.tftest.hcl) check intended policy. The live checks below establish whether Azure enforces that policy after provisioning. The [results register](verification-results.md) separates those two levels of evidence.
+
+## Acceptance matrix
 
 | ID | Procedure | Acceptance criterion |
 |---|---|---|
@@ -14,16 +16,16 @@ Run the offline checks first. Follow the [deployment guide](../deployment/deploy
 | T08 | Compare the same authorized read inside and outside the private network | Private read succeeds and public access is disabled and denied |
 | T09 | Run terraform plan -detailed-exitcode | Exit 0 indicates convergence. Investigate exit 2 for changes or 1 for errors |
 | T10 | Compare the address lists before and after [migration](../operations/state-management.md) | Empty diff, remote state blob present and plan exit 0 |
-| T11 | Test across temporary hosts with verified listeners in an approved lab | Web to app 8080 and app to DB 5432 succeed. Web to DB 5432 fails. Confirm the service works from the allowed source first |
+| T11 | Test across temporary hosts with verified listeners in an approved environment | Web to app 8080 and app to DB 5432 succeed. Web to DB 5432 fails. Confirm the service works from the allowed source first |
 | T12 | Follow the [teardown guide](../deployment/teardown-guide.md) after approval | Workload state empty and Resource Group absent. Separate backend retained as required |
 
-## Offline checks
+## Automated coverage
 
 From the repository root, run `terraform fmt -check -recursive` and `bash scripts/test-offline.sh`. The runner copies only the local maps, input definitions and test file to a new temporary directory. It exercises six Terraform plan tests without credentials, state or the AzureRM provider. The full T01 provider check is separate.
 
-## VM and Blob checks
+## Operator reference for T05–T07
 
-Run these commands on the workstation in `infrastructure/`. Review the inventory locally and verify the SSH host fingerprint through a trusted channel before accepting it.
+The workstation supplies the expected endpoint IP and account name from the workload state. The SSH connection requires independent host fingerprint verification. Commands run from `infrastructure/`.
 
 ```bash
 bash ../scripts/verify-infrastructure.sh
@@ -34,7 +36,7 @@ echo
 ssh -i ~/.ssh/greenfield_lab "azureuser@$(terraform output -raw management_public_ip)"
 ```
 
-On the VM, install the [Azure CLI for Linux](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux) if needed. Enter the storage name and private IP obtained on the workstation.
+The VM uses the [Azure CLI for Linux](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux). The storage name and endpoint IP come from the workstation outputs.
 
 ```bash
 read -r -p "Business account: " ACCOUNT
@@ -42,7 +44,7 @@ read -r -p "Terraform endpoint IP: " EXPECTED_IP
 getent ahostsv4 "$ACCOUNT.blob.core.windows.net" | awk '{print $1}' | sort -u
 ```
 
-Proceed only if the DNS response matches the expected private address. Run the following in the same VM shell. It uses a unique object name, refuses to overwrite a blob and removes the test object only after the comparison succeeds.
+The same VM session verifies the expected address before the write. The transaction uses a unique object name, refuses to overwrite a blob and removes the test object only after the comparison succeeds.
 
 ```bash
 (

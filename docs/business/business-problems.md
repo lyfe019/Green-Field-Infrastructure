@@ -1,10 +1,15 @@
-# Business problems
-| ID | Problem | Consequence |
-|---|---|---|
-| BP-01 | Limited manually configured servers | Performance issues at peak demand |
-| BP-02 | Poor network segmentation | Internal services exposed unnecessarily |
-| BP-03 | Database exposure risk | Customer and transaction data at risk |
-| BP-04 | Fragmented file storage | Compute replacement complicates file access |
-| BP-05 | Manual provisioning | Configuration inconsistency and poor repeatability |
+# Business risks and engineering priorities
 
-The solution establishes logical workload boundaries, independent object storage and repeatable provisioning. It does not by itself prove application scalability or regulatory compliance.
+I prioritized the failure modes that could affect a customer order even when the application itself was functioning correctly.
+
+| Risk in the scenario | Potential impact | Design response |
+|---|---|---|
+| BP-01 · Capacity tied to existing hosts | Expansion requires repeated network changes | A /16 address space leaves room for additional subnets. Compute sizing still requires load data. |
+| BP-02 · Shared network permissions | A compromised web host could reach unrelated services | Independent subnet policies with explicit inbound defaults |
+| BP-03 · Direct database access | A web-tier compromise could expose customer and transaction records | Application subnet is the only source allowed to initiate database traffic on 5432 |
+| BP-04 · Files on individual servers | A VM rebuild could interrupt delivery tracking | Independent Blob containers with versioning and deletion retention |
+| BP-05 · Manual configuration | Different operators could create different environments | Versioned HCL, provider locks, policy tests and plan review |
+
+The project addresses infrastructure controls. Measuring order throughput, recovery time or financial savings would require a running application and baseline measurements.
+
+[Traceability](requirements.md)

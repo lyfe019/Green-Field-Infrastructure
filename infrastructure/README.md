@@ -1,16 +1,22 @@
-# Workload module
+# GreenField | Workload implementation
 
-Terraform loads these files together. Run the [deployment guide](../docs/deployment/deployment-guide.md) from the repository root.
+I organized the workload as one Terraform root with 16 resource blocks. Maps expand the repeated subnets and security rules, bringing the [inventory](../docs/architecture/resource-inventory.md) to 37 managed instances. This layout keeps relationships visible without a module boundary for every resource type.
+
+The most useful review path starts in [locals.tf](locals.tf). The same subnet map defines both the network ranges and the trusted source prefixes in the inbound rules. The [offline tests](../tests/offline/network.tftest.hcl) check the resulting policy.
+
+## Code ownership
 
 | Files | Responsibility |
 |---|---|
-| [versions.tf](versions.tf), [providers.tf](providers.tf), [.terraform.lock.hcl](.terraform.lock.hcl) | Terraform version, AzureRM provider and tested installation checksum selection |
+| [versions.tf](versions.tf), [providers.tf](providers.tf), [.terraform.lock.hcl](.terraform.lock.hcl) | Terraform version, AzureRM provider and provider checksums |
 | [main.tf](main.tf), [network.tf](network.tf), [locals.tf](locals.tf) | Resource Group, VNet, address map and inbound rule map |
 | [security.tf](security.tf), [compute.tf](compute.tf) | Subnet NSGs, public IP, management NIC and Ubuntu VM |
 | [storage.tf](storage.tf) | Private containers, endpoint, DNS and role assignment |
 | [variables.tf](variables.tf), [example inputs](terraform.tfvars.example) | Required inputs and optional settings |
 | [outputs.tf](outputs.tf) | VM public and private addresses, account name and private endpoint IP |
 | [backend.tf](backend.tf) | Local state at first use, optional remote backend for migration |
+
+## Configuration contract
 
 | Input | Value |
 |---|---|
@@ -20,4 +26,4 @@ Terraform loads these files together. Run the [deployment guide](../docs/deploym
 | vm_size | Defaults to Standard_B1s. Check regional availability |
 | storage_public_network_access | Defaults to false. Keep disabled for the private design |
 
-Track the provider lock file. Keep real inputs, state, plan files, credentials and SSH keys outside version control.
+The provider lock file belongs in Git. Environment inputs, state, plans and credentials stay private. [Release controls](../docs/deployment/deployment-guide.md)
