@@ -1,6 +1,6 @@
 # ADR-003: Private storage
 
-Status: selected design; live verification pending.
+Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
 
 ## Context
 Business files must not be publicly accessible.

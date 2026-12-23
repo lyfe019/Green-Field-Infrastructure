@@ -1,0 +1,7 @@
+PASS  infrastructure | parsed 11 .tf files, 16 resource blocks, 0 data sources
+PASS  bootstrap/remote-state | parsed 1 .tf files, 4 resource blocks, 1 data sources
+PASS  Collection expansion | workload 37 managed instances, optional backend 4
+PASS  Four disjoint subnet ranges inside the VNet and matching NSG association keys
+PASS  Eight distinct tier/priority pairs and catch-all inbound denies at 4000
+PASS  Key-based VM, management subnet, NIC prerequisites, VM identity and account-scoped role
+PASS  Blob endpoint and VNet DNS link, workload private default, shared key and anonymous access disabled on both accounts

@@ -1,15 +1,31 @@
-# Resource inventory
-| Resource | Count |
-|---|---:|
-| Resource Group | 1 |
-| VNet / subnets | 1 / 4 |
-| NSGs / associations | 4 / 4 |
-| Explicit NSG rules | 12 |
-| Public IP / NIC / VM | 1 each |
-| OS disk / VM identity | 1 each, implicit |
-| Storage account / containers | 1 / 3 |
-| Private endpoint / DNS zone / VNet link | 1 each |
-| DNS zone group / endpoint NIC | implicit |
-| Blob role assignment | 1 |
-Separate optional state bootstrap creates its own Resource Group, account, container and role assignment. Counts are design targets, not deployment evidence.
-<!-- ![Dependencies](../../diagrams/terraform-dependencies.svg) -->
+# Terraform resource inventory
+
+The workload root declares 16 resource blocks. Expanding their current collections yields **37 managed instances**. This count describes the configuration. Existing state determines the changes in a plan.
+
+![Terraform resource dependencies](../../diagrams/terraform-dependencies.svg)
+
+| Terraform resource type (azurerm prefix omitted) | Local name | Count |
+|---|---|---:|
+| resource_group | greenfield | 1 |
+| virtual_network | greenfield | 1 |
+| subnet | tier | 4 |
+| network_security_group | tier | 4 |
+| subnet_network_security_group_association | tier | 4 |
+| network_security_rule | allow | 8 |
+| network_security_rule | deny_other | 4 |
+| public_ip | management | 1 |
+| network_interface | management | 1 |
+| linux_virtual_machine | management | 1 |
+| storage_account | business | 1 |
+| storage_container | business | 3 |
+| private_dns_zone | blob | 1 |
+| private_dns_zone_virtual_network_link | blob | 1 |
+| private_endpoint | blob | 1 |
+| role_assignment | management_blob | 1 |
+| **Workload total** | | **37** |
+
+Terraform manages the OS disk and identity through the VM. The endpoint includes a DNS zone group and creates its own interface. These are outside the count of independent resource addresses.
+
+The NIC references the management subnet and public IP. Explicit dependencies make it wait for all associations and both sets of security rules. The role assignment needs the VM principal and storage account ID. The DNS link and the endpoint both use the zone, and neither references the other.
+
+The [optional bootstrap](../../bootstrap/remote-state/README.md) adds four independently managed resources in its own state. It reads the current client identity through a data source.

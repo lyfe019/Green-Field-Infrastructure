@@ -1,6 +1,6 @@
 # ADR-005: Azure CLI authentication
 
-Status: selected design; live verification pending.
+Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
 
 ## Context
 Interactive lab deployment needs simple authentication.

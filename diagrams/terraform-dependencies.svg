@@ -1,1 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360"><rect width="960" height="360" fill="#f1f5f9"/><rect x="20" y="20" width="920" height="320" rx="12" fill="none" stroke="#64748b" stroke-dasharray="8 6"/><text x="480" y="155" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#334155">Terraform Dependencies</text><text x="480" y="200" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#475569">PLACEHOLDER — final diagram pending</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900" role="img" aria-labelledby="title desc"><title id="title">Terraform resource dependencies</title><desc id="desc">The resource group supplies the network, NSGs, public IP, DNS zone and business storage account. The NIC waits for subnet associations and allow and deny rules. The endpoint requires the management subnet, DNS zone and account. The role needs the VM principal and account.</desc>
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#F8FBFE" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1440" height="135" rx="0" fill="#102E43" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="11" height="135" rx="0" fill="#25CFAC" stroke="none" stroke-width="0"/>
+<text x="45" y="33.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#7EE6D1" font-weight="700" text-anchor="start">GREENFIELD    /    AZURE INFRASTRUCTURE</text>
+<text x="44" y="85.45" font-family="Arial, Liberation Sans, sans-serif" font-size="39" fill="#FFFFFF" font-weight="700" text-anchor="start">Terraform resource dependencies</text>
+<text x="45" y="118.9" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#D3E5F0" font-weight="400" text-anchor="start">Read from prerequisite to dependent. Repeated instances share a node. The workload root defines 37 managed instances.</text>
+<text x="1396" y="38.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#B8D4E6" font-weight="700" text-anchor="end">DESIGN     /     05   OF   05</text>
+<rect x="40" y="162" width="1360" height="72" rx="11" fill="#102E43" stroke="none" stroke-width="2"/>
+<g transform="translate(61,177) scale(2.3333333333333335)"><title>Icon-general-7</title><g><g><path d="M.5,15.08a.16.16,0,0,0,.08.14l1.16.65L3.7,17a.17.17,0,0,0,.23-.06l.66-1.12a.16.16,0,0,0-.06-.21l-2.3-1.3a.17.17,0,0,1-.08-.14V3.85a.16.16,0,0,1,.08-.14l2.3-1.3a.16.16,0,0,0,.06-.21L3.93,1.08A.17.17,0,0,0,3.7,1L1.78,2.11l-1.2.67a.16.16,0,0,0-.08.14V15.08Z" fill="#949494" /><path d="M2.14,3.77l.06-.06,2.3-1.3a.14.14,0,0,0,.06-.21L3.9,1.08A.15.15,0,0,0,3.68,1L1.75,2.11.56,2.78s-.05,0-.06.06l.9.51Z" fill="#a3a3a3" /><path d="M4.5,15.59l-2.3-1.3a.22.22,0,0,1-.07-.09l-1.62,1,.05,0,1.15.65,2,1.11a.15.15,0,0,0,.22-.06l.66-1.12A.14.14,0,0,0,4.5,15.59Z" fill="#a3a3a3" /></g><path d="M17.5,15.08a.16.16,0,0,1-.08.14l-1.16.65L14.3,17a.17.17,0,0,1-.23-.06l-.66-1.12a.16.16,0,0,1,.06-.21l2.3-1.3a.17.17,0,0,0,.08-.14V3.85a.16.16,0,0,0-.08-.14l-2.3-1.3a.16.16,0,0,1-.06-.21l.66-1.12A.17.17,0,0,1,14.3,1l1.92,1.09,1.2.67a.16.16,0,0,1,.08.14V15.08Z" fill="#949494" /><path d="M15.86,3.77l-.06-.06-2.3-1.3a.14.14,0,0,1-.06-.21l.66-1.12A.15.15,0,0,1,14.32,1l1.93,1.09,1.19.67s0,0,.06.06l-.9.51Z" fill="#a3a3a3" /><path d="M13.5,15.59l2.3-1.3a.22.22,0,0,0,.07-.09l1.62,1,0,0-1.15.65-2,1.11a.15.15,0,0,1-.22-.06l-.66-1.12A.14.14,0,0,1,13.5,15.59Z" fill="#a3a3a3" /><polygon points="14.31 5.93 14.31 12.07 8.99 15.16 8.99 9.01 14.31 5.93" fill="#32bedd" /><polygon points="14.31 5.93 9 9.02 3.68 5.93 9 2.84 14.31 5.93" fill="#9cebff" /><polygon points="8.99 9.02 8.99 15.16 3.68 12.07 3.68 5.93 8.99 9.02" fill="#50e6ff" /><polygon points="3.68 12.07 8.99 9.01 8.99 15.16 3.68 12.07" fill="#9cebff" /><polygon points="14.31 12.07 8.99 9.01 8.99 15.16 14.31 12.07" fill="#50e6ff" /></g></g>
+<text x="120" y="206.28" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#FFFFFF" font-weight="700" text-anchor="start">Resource group</text>
+<text x="331" y="205.59" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="#CCE4F4" font-weight="400" text-anchor="start">rg-greenfield-prod</text>
+<text x="1372" y="204.9" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#FFFFFF" font-weight="400" text-anchor="end">Shared resource group for the workload</text>
+<rect x="40" y="276" width="260" height="89" rx="11" fill="#EAF4FE" stroke="#95BFE6" stroke-width="2"/>
+<text x="170.0" y="313.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Public IP</text>
+<text x="170.0" y="343.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">management</text>
+<polyline points="170,234 170.0,267.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M170,276 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<rect x="315" y="276" width="260" height="89" rx="11" fill="#EAF4FE" stroke="#95BFE6" stroke-width="2"/>
+<text x="445.0" y="313.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">4 security groups</text>
+<text x="445.0" y="343.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">tier</text>
+<polyline points="445,234 445.0,267.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M445,276 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<rect x="590" y="276" width="260" height="89" rx="11" fill="#EAF4FE" stroke="#95BFE6" stroke-width="2"/>
+<text x="720.0" y="313.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Virtual network</text>
+<text x="720.0" y="343.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">greenfield</text>
+<polyline points="720,234 720.0,267.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M720,276 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<rect x="865" y="276" width="260" height="89" rx="11" fill="#EAF4FE" stroke="#95BFE6" stroke-width="2"/>
+<text x="995.0" y="313.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Private DNS zone</text>
+<text x="995.0" y="343.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">blob</text>
+<polyline points="995,234 995.0,267.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M995,276 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<rect x="1140" y="276" width="260" height="89" rx="11" fill="#EAF4FE" stroke="#95BFE6" stroke-width="2"/>
+<text x="1270.0" y="313.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Storage account</text>
+<text x="1270.0" y="343.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">business</text>
+<polyline points="1270,234 1270.0,267.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1270,276 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<rect x="315" y="423" width="260" height="89" rx="11" fill="#FFFFFF" stroke="#C2D5E2" stroke-width="2"/>
+<text x="445.0" y="460.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">12 security rules</text>
+<text x="445.0" y="490.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">allow × 8  /  deny_other × 4</text>
+<rect x="590" y="423" width="260" height="89" rx="11" fill="#FFFFFF" stroke="#C2D5E2" stroke-width="2"/>
+<text x="720.0" y="460.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">4 subnets</text>
+<text x="720.0" y="490.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">tier</text>
+<rect x="865" y="423" width="260" height="89" rx="11" fill="#FFFFFF" stroke="#C2D5E2" stroke-width="2"/>
+<text x="995.0" y="460.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">DNS link</text>
+<text x="995.0" y="490.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">blob</text>
+<rect x="1140" y="423" width="260" height="89" rx="11" fill="#FFFFFF" stroke="#C2D5E2" stroke-width="2"/>
+<text x="1270.0" y="460.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">3 containers</text>
+<text x="1270.0" y="490.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">business</text>
+<polyline points="445,365 445.0,414.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M445,423 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="720,365 720.0,414.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M720,423 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="995,365 995.0,414.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M995,423 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="1270,365 1270.0,414.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1270,423 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="805,365 805,395 904,395 904.0,414.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M904,423 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<rect x="315" y="572" width="260" height="89" rx="11" fill="#FFFFFF" stroke="#C2D5E2" stroke-width="2"/>
+<text x="445.0" y="609.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">4 NSG associations</text>
+<text x="445.0" y="639.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">tier</text>
+<rect x="40" y="572" width="232" height="89" rx="11" fill="#F1EDFB" stroke="#B69BE0" stroke-width="2"/>
+<text x="156.0" y="609.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Management NIC</text>
+<text x="156.0" y="639.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">management</text>
+<rect x="40" y="714" width="260" height="89" rx="11" fill="#E6F6F1" stroke="#6AB89B" stroke-width="2"/>
+<text x="170.0" y="751.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Linux VM</text>
+<text x="170.0" y="781.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">management</text>
+<rect x="865" y="572" width="260" height="89" rx="11" fill="#E6F6F1" stroke="#6AB89B" stroke-width="2"/>
+<text x="995.0" y="609.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Private endpoint</text>
+<text x="995.0" y="639.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">blob  /  zone group included</text>
+<rect x="865" y="714" width="260" height="89" rx="11" fill="#E6F6F1" stroke="#6AB89B" stroke-width="2"/>
+<text x="995.0" y="751.25" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#14364C" font-weight="700" text-anchor="middle">Blob role assignment</text>
+<text x="995.0" y="781.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">management_blob</text>
+<polyline points="170,365 170.0,563.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M170,572 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="540,365 540,388 582,388 582,536 460,536 460.0,563.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M460,572 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="660,512 660,547 525,547 525.0,563.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M525,572 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="720,512 720,617 856.0,617.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M865,617 l-13.0,-6.0 l-0.0,12.0Z" fill="#086AC0"/>
+<polyline points="1102,365 1102,393 1133,393 1133,550 1065,550 1065.0,563.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1065,572 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="1368,365 1368,391 1416,391 1416,758 1134.0,758.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1125,758 l13.0,5.999999999999998 l-1.4695761589768238e-15,-12.0Z" fill="#086AC0"/>
+<polyline points="1416,617 1134.0,617.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1125,617 l13.0,5.999999999999998 l-1.4695761589768238e-15,-12.0Z" fill="#086AC0"/>
+<polyline points="315,468 234,468 234.0,563.0" fill="none" stroke="#6946AC" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M234,572 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#6946AC"/>
+<polyline points="315,616 281.0,616.0" fill="none" stroke="#6946AC" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 7"/>
+<path d="M272,616 l13.0,5.999999999999998 l-1.4695761589768238e-15,-12.0Z" fill="#6946AC"/>
+<polyline points="170,661 170.0,705.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M170,714 l5.999999999999999,-13.0 l-12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="300,758 856.0,758.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M865,758 l-13.0,-6.0 l-0.0,12.0Z" fill="#086AC0"/>
+<text x="668" y="736.21" font-family="Arial, Liberation Sans, sans-serif" font-size="18" fill="#086AC0" font-weight="700" text-anchor="middle">VM principal ID</text>
+<text x="1161" y="596.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#086AC0" font-weight="700" text-anchor="start">Account ID</text>
+<text x="1161" y="736.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#086AC0" font-weight="700" text-anchor="start">Role scope</text>
+<text x="797" y="651.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">mgmt</text>
+<text x="452" y="719.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#476278" font-weight="400" text-anchor="middle">Management subnet</text>
+<text x="43" y="418.87" font-family="Arial, Liberation Sans, sans-serif" font-size="17" fill="#086AC0" font-weight="700" text-anchor="start">Static IP</text>
+<polyline points="685,512 685,692 234,692 234.0,670.0" fill="none" stroke="#086AC0" stroke-width="3" stroke-linejoin="round"/>
+<path d="M234,661 l-6.000000000000001,13.0 l12.0,7.347880794884119e-16Z" fill="#086AC0"/>
+<polyline points="42,831 1398,831" fill="none" stroke="#C2D5E2" stroke-width="2" stroke-linejoin="round"/>
+<text x="44" y="870.55" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#476278" font-weight="400" text-anchor="start">Purple dashed arrows show explicit depends_on requirements. The optional state bootstrap has its own lifecycle.</text>
+<text x="1396" y="869.17" font-family="Arial, Liberation Sans, sans-serif" font-size="15" fill="#007663" font-weight="700" text-anchor="end">EAST US 2     /     23 DEC 2026</text>
+</svg>

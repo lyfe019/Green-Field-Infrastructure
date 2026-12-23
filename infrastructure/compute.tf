@@ -23,13 +23,13 @@ resource "azurerm_network_interface" "management" {
 }
 
 resource "azurerm_linux_virtual_machine" "management" {
-  name                = "vm-greenfield-mgmt"
-  resource_group_name = azurerm_resource_group.greenfield.name
-  location            = azurerm_resource_group.greenfield.location
-  size                = var.vm_size
-  admin_username      = "azureuser"
+  name                            = "vm-greenfield-mgmt"
+  resource_group_name             = azurerm_resource_group.greenfield.name
+  location                        = azurerm_resource_group.greenfield.location
+  size                            = var.vm_size
+  admin_username                  = "azureuser"
   disable_password_authentication = true
-  network_interface_ids = [azurerm_network_interface.management.id]
+  network_interface_ids           = [azurerm_network_interface.management.id]
   admin_ssh_key {
     username   = "azureuser"
     public_key = file(pathexpand(var.ssh_public_key_path))

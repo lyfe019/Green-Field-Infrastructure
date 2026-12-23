@@ -1,0 +1,32 @@
+GreenField | 2026-12-23 | local checks, no Azure session
+Terraform v1.9.8
+on linux_amd64
+$ terraform fmt -check -recursive
+PASS | format check
+PASS | bash -n scripts/test-offline.sh
+PASS | bash -n scripts/verify-infrastructure.sh
+$ bash scripts/test-offline.sh
+Initializing provider plugins...
+
+Terraform has been successfully initialized!
+
+You may now begin working with Terraform. Try running "terraform plan" to see
+any changes that are required for your infrastructure. All Terraform commands
+should now work.
+
+If you ever set or change modules or backend configuration for Terraform,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
+Success! The configuration is valid.
+
+network.tftest.hcl... in progress
+  run "address_plan_and_private_defaults"... pass
+  run "inbound_allow_matrix"... pass
+  run "ssh_follows_admin_address"... pass
+  run "reject_open_ssh"... pass
+  run "reject_invalid_ipv4"... pass
+  run "reject_invalid_storage_name"... pass
+network.tftest.hcl... tearing down
+network.tftest.hcl... pass
+
+Success! 6 passed, 0 failed.

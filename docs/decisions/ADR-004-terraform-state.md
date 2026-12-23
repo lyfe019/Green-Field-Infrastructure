@@ -1,6 +1,6 @@
 # ADR-004: Terraform state
 
-Status: selected design; live verification pending.
+Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
 
 ## Context
 Local state is unsuitable for team collaboration.

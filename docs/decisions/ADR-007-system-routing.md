@@ -1,6 +1,6 @@
 # ADR-007: System routing
 
-Status: selected design; live verification pending.
+Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
 
 ## Context
 All tiers are within one VNet.

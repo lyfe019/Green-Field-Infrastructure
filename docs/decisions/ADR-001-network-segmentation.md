@@ -1,6 +1,6 @@
 # ADR-001: Network segmentation
 
-Status: selected design; live verification pending.
+Accepted for the GreenField lab. See [verification results](../testing/verification-results.md).
 
 ## Context
 Workloads have distinct trust boundaries.

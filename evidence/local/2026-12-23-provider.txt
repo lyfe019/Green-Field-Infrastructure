@@ -1,0 +1,23 @@
+GreenField | 2026-12-23 | Terraform 1.9.8 | sanitized local output excerpts
+
+infrastructure
+$ terraform init -input=false -backend=false
+- Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+Terraform has been successfully initialized!
+$ terraform init -backend=false -lockfile=readonly -input=false
+- Using previously-installed hashicorp/azurerm v4.81.0
+Terraform has been successfully initialized!
+$ terraform validate -no-color
+plugin init error: error="listen unix /tmp/plugin2840766278: socket: operation not permitted"
+Error: Failed to load plugin schemas
+
+bootstrap/remote-state
+$ terraform init -input=false -backend=false
+- Installed hashicorp/azurerm v4.81.0 (signed by HashiCorp)
+Terraform has been successfully initialized!
+$ terraform init -backend=false -lockfile=readonly -input=false
+- Using previously-installed hashicorp/azurerm v4.81.0
+Terraform has been successfully initialized!
+$ terraform validate -no-color
+plugin init error: error="listen unix /tmp/plugin3756462233: socket: operation not permitted"
+Error: Failed to load plugin schemas

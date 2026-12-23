@@ -1,13 +1,14 @@
-# Screenshot register
-Capture and redact actual Azure screenshots before adding them. Suggested names:
-- `01-resource-group-overview.png`
-- `02-vnet-subnets.png`
-- `03-nsg-security-rules.png`
-- `04-private-endpoint.png`
-- `05-terraform-apply.png`
+# Screenshot evidence register
 
-<!-- ![Resource Group](01-resource-group-overview.png) -->
-<!-- ![Subnets](02-vnet-subnets.png) -->
-<!-- ![NSGs](03-nsg-security-rules.png) -->
-<!-- ![Private endpoint](04-private-endpoint.png) -->
-<!-- ![Apply](05-terraform-apply.png) -->
+The supplied material contains no live portal screenshots. Use the following capture list for an authorized deployment. The SVGs document the design and cannot establish deployment.
+
+| Test | Capture | What the reviewer should see |
+|---|---|---|
+| T02 | Resource Group overview | Group name, region and tags |
+| T03 | VNet subnet list | All four CIDRs and associated NSGs |
+| T04 | Network security rules | Sources, destinations, priorities and actions. Mask the administrator IP |
+| T06 | Blob private endpoint and DNS | Approved connection and DNS record matching the endpoint |
+| T08 | Storage networking | Disabled public network access |
+| T09 | Terraform terminal | Apply summary and subsequent no-change plan summary |
+
+Crop account identifiers, user details, IPs where sensitive, endpoints for unrelated systems and all credentials before sharing. Do not include a full terminal transcript or state file.

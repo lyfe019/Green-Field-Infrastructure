@@ -1,66 +1,49 @@
-# GreenField Agriculture Technologies — Azure Cloud Infrastructure
+# GreenField Agriculture Technologies · Azure infrastructure
 
-**Status: implementation in progress | Azure | Terraform | East US 2**
+**Terraform 1.9+ · AzureRM 4.81.0 · East US 2**  
+[Five architecture drawings](diagrams/README.md) · [Practical handbook](handbook/GreenField-Terraform-Handbook.pdf) · [Verification results](docs/testing/verification-results.md)
 
-A portfolio engineering simulation for a Lagos agricultural technology company with 45 employees and approximately 2,000 customers. The goal is a secure, repeatable cloud foundation supporting future expansion across West Africa.
+GreenField is a simulated agricultural technology company in Lagos with 45 employees and about 2,000 customers. Farmers, distributors and retailers need a common place to manage records as the business expands across West Africa.
 
-## Business problem
-Manual server provisioning, weak network separation, database exposure risk, growing demand and fragmented file storage motivate the design. This project provisions the foundation, not the agricultural application.
+Manual server setup left GreenField with inconsistent network access and files tied to individual machines. This project defines a repeatable Azure foundation with separate network policies for each tier and private access to shared business files.
 
 ## Architecture
-<!-- Replace the following link with an embedded image when the final diagram is available:
-![GreenField architecture](diagrams/infrastructure-architecture.svg)
--->
-[Architecture diagram plan](diagrams/README.md) · [Detailed design](docs/architecture/architecture-overview.md)
 
-```mermaid
-flowchart LR
-  Admin -->|Restricted SSH| VM[Management VM]
-  VM --> PE[Blob private endpoint]
-  PE --> Blob[Blob Storage]
-  VM -. DNS .-> DNS[Private DNS zone]
-  Web[Reserved web subnet] -. 8080 .-> App[Reserved app subnet]
-  App -. 5432 .-> DB[Reserved database subnet]
-```
+![A trusted administrator connects to a management VM. A private endpoint links the VM to Blob Storage. The three workload subnets are reserved.](diagrams/infrastructure-architecture.svg)
 
-| Component | Configuration |
-|---|---|
-| VNet | 10.20.0.0/16 |
-| Web / App / DB / Management | 10.20.1.0/24 through 10.20.4.0/24 |
-| Security | Four subnet NSGs, restricted SSH |
-| Compute | Ubuntu management VM, system-assigned identity |
-| Storage | Three private containers, private endpoint, private DNS |
+- **Administration.** One public IPv4 address specified as a /32 can initiate SSH to the Ubuntu VM. The VM accepts a key and uses a system-assigned identity for Azure access.
+- **Network.** Four /24 subnets share one /16 VNet. Eight TCP allow rules and four catch-all inbound denies govern the subnet hosts. The web, application and database subnets contain no servers.
+- **Storage.** A private DNS zone resolves the Blob hostname to the endpoint in the management subnet. Three containers hold product images, business documents and delivery records. Public network access defaults to off.
+- **State.** The workload root starts with local state. An independent bootstrap can create the backend for a subsequent migration.
 
-## Quick start
-Read [prerequisites](docs/deployment/prerequisites.md) and [deployment guide](docs/deployment/deployment-guide.md) before running commands. Azure resources incur charges.
+## What has been checked
+
+The original exercise recorded a Resource Group apply. The revised repository passed formatting and six offline Terraform tests on the input variables and network rules. The [verification register](docs/testing/verification-results.md) distinguishes these checks from provider validation and live deployment. No Azure resources were changed during this revision.
+
+## Start here
+
+Read the [deployment guide](docs/deployment/deployment-guide.md) **before initializing an existing deployment**. Reuse the state that owns the Resource Group. A new state with the same resource names can cause conflicts.
+
+For local checks, install Terraform and run these commands from the repository root in Bash.
 
 ```bash
-az login
-az account set --subscription YOUR_SUBSCRIPTION_ID
-export ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
-cd infrastructure
-cp terraform.tfvars.example terraform.tfvars
-# Edit variables and generate SSH key before planning.
-terraform init
-terraform fmt -recursive
-terraform validate
-terraform plan -out=greenfield.tfplan
+terraform fmt -check -recursive
+bash scripts/test-offline.sh
 ```
-Review the plan before applying. See the teardown guide when finished.
 
-## Documentation
-| Area | Entry point |
+The tests run in a temporary directory without Azure credentials. For the full configuration, see [prerequisites](docs/deployment/prerequisites.md) and [Azure CLI sign-in](docs/deployment/azure-authentication.md). Review all planned actions and costs before deploying.
+
+## Project guide
+
+| Question | Where to look |
 |---|---|
-| Business | [Company](docs/business/company-overview.md), [Problems](docs/business/business-problems.md), [Requirements](docs/business/requirements.md) |
-| Architecture | [Overview](docs/architecture/architecture-overview.md), [Network](docs/architecture/network-design.md), [Security](docs/architecture/security-design.md), [Storage](docs/architecture/storage-design.md), [Inventory](docs/architecture/resource-inventory.md) |
-| Decisions | [ADR index](docs/decisions/README.md) |
-| Deployment | [Authentication](docs/deployment/azure-authentication.md), [Deployment](docs/deployment/deployment-guide.md), [Teardown](docs/deployment/teardown-guide.md) |
-| Verification | [Test plan](docs/testing/test-plan.md), [Results](docs/testing/verification-results.md), [Evidence](evidence/README.md) |
-| Operations | [State](docs/operations/state-management.md), [Troubleshooting](docs/operations/troubleshooting.md), [Costs](docs/operations/cost-management.md) |
-| Handbook | [Handbook index](handbook/README.md) |
+| What does GreenField need? | [Company](docs/business/company-overview.md) · [Business problems](docs/business/business-problems.md) · [Requirements](docs/business/requirements.md) |
+| What does the design include? | [Overview](docs/architecture/architecture-overview.md) · [Network](docs/architecture/network-design.md) · [Security](docs/architecture/security-design.md) · [Storage](docs/architecture/storage-design.md) · [Inventory](docs/architecture/resource-inventory.md) |
+| Why these choices? | [Seven architecture decisions](docs/decisions/README.md) |
+| How do I deploy it? | [Terraform root](infrastructure/README.md) · [Deployment](docs/deployment/deployment-guide.md) · [Remote state](docs/operations/state-management.md) |
+| How do I verify it? | [Test plan](docs/testing/test-plan.md) · [Results](docs/testing/verification-results.md) · [Evidence](evidence/README.md) |
+| How do I operate or remove it? | [Costs](docs/operations/cost-management.md) · [Troubleshooting](docs/operations/troubleshooting.md) · [Teardown](docs/deployment/teardown-guide.md) |
 
-## Evidence and limitations
-The original exercise recorded a successful Resource Group apply. Remaining infrastructure is proposed and requires live validation. No application/database workloads, production HA, comprehensive egress controls or disaster recovery are implemented. CI validates configuration only, not deployment. Do not publish state, plans, keys or personal identifiers.
+The application, database engine, high availability, disaster recovery and comprehensive egress controls are outside this lab. The `production` tag identifies the simulated environment.
 
-## Author
-Giovanni Amanam Udoaka — [Engineering portfolio](https://solutionworld.site.je/).
+**Giovanni Amanam Udoaka** · [Engineering portfolio](https://solutionworld.site.je/)

@@ -1,0 +1,293 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" compressed="false">
+  <diagram id="gf3" name="Inbound network security rules">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1440" pageHeight="900" background="#F8FBFE" dx="1440" dy="900">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;arcSize=0;absoluteArcSize=1;fillColor=#F8FBFE;strokeColor=none;strokeWidth=0;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="0" y="0" width="1440" height="900" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=0;arcSize=0;absoluteArcSize=1;fillColor=#102E43;strokeColor=none;strokeWidth=0;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="0" y="0" width="1440" height="135" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=0;arcSize=0;absoluteArcSize=1;fillColor=#25CFAC;strokeColor=none;strokeWidth=0;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="0" y="0" width="11" height="135" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#7EE6D1;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="GREENFIELD    /    AZURE INFRASTRUCTURE">
+          <mxGeometry as="geometry" x="45" y="15.76" width="380" height="24.48" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=39;fontColor=#FFFFFF;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Inbound network security rules">
+          <mxGeometry as="geometry" x="44" y="43.92" width="587" height="56.16" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#D3E5F0;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Azure evaluates the lowest priority number first. Each of the four subnet NSGs ends with an explicit deny rule.">
+          <mxGeometry as="geometry" x="45" y="97.6" width="979" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#B8D4E6;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="DESIGN     /     03   OF   05">
+          <mxGeometry as="geometry" x="1181" y="20.759999999999998" width="215" height="24.48" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#476278;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="SOURCE">
+          <mxGeometry as="geometry" x="62" y="171.76" width="81" height="24.48" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#476278;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="DESTINATION">
+          <mxGeometry as="geometry" x="442" y="171.76" width="122" height="24.48" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#476278;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="TCP PORT">
+          <mxGeometry as="geometry" x="779" y="171.76" width="94" height="24.48" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#476278;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="PRIORITY">
+          <mxGeometry as="geometry" x="994" y="171.76" width="89" height="24.48" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#476278;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="RULE NAME">
+          <mxGeometry as="geometry" x="1173" y="171.76" width="110" height="24.48" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="209" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Internet">
+          <mxGeometry as="geometry" x="62" y="218.88" width="80" height="30.24" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="234" />
+            <mxPoint as="targetPoint" x="414" y="234" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Web subnet">
+          <mxGeometry as="geometry" x="442" y="218.88" width="127" height="30.24" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="80">
+          <mxGeometry as="geometry" x="779" y="218.16" width="33" height="31.68" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="100">
+          <mxGeometry as="geometry" x="994" y="219.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="web-http">
+          <mxGeometry as="geometry" x="1173" y="219.6" width="85" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#EBF2F8;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="263" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Internet">
+          <mxGeometry as="geometry" x="62" y="272.88" width="80" height="30.24" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="288" />
+            <mxPoint as="targetPoint" x="414" y="288" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Web subnet">
+          <mxGeometry as="geometry" x="442" y="272.88" width="127" height="30.24" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="443">
+          <mxGeometry as="geometry" x="779" y="272.16" width="45" height="31.68" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="110">
+          <mxGeometry as="geometry" x="994" y="273.6" width="40" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="web-https">
+          <mxGeometry as="geometry" x="1173" y="273.6" width="95" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="317" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Web subnet">
+          <mxGeometry as="geometry" x="62" y="326.88" width="120" height="30.24" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="342" />
+            <mxPoint as="targetPoint" x="414" y="342" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Application subnet">
+          <mxGeometry as="geometry" x="442" y="326.88" width="197" height="30.24" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="8080">
+          <mxGeometry as="geometry" x="779" y="326.16" width="57" height="31.68" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="100">
+          <mxGeometry as="geometry" x="994" y="327.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="app-web">
+          <mxGeometry as="geometry" x="1173" y="327.6" width="85" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#EBF2F8;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="371" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Application subnet">
+          <mxGeometry as="geometry" x="62" y="380.88" width="180" height="30.24" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="396" />
+            <mxPoint as="targetPoint" x="414" y="396" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="38" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Database subnet">
+          <mxGeometry as="geometry" x="442" y="380.88" width="177" height="30.24" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="5432">
+          <mxGeometry as="geometry" x="779" y="380.16" width="57" height="31.68" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="100">
+          <mxGeometry as="geometry" x="994" y="381.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="db-app">
+          <mxGeometry as="geometry" x="1173" y="381.6" width="71" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="425" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="43" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Trusted admin /32">
+          <mxGeometry as="geometry" x="62" y="434.88" width="177" height="30.24" />
+        </mxCell>
+        <mxCell id="44" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="450" />
+            <mxPoint as="targetPoint" x="414" y="450" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="45" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Management subnet">
+          <mxGeometry as="geometry" x="442" y="434.88" width="211" height="30.24" />
+        </mxCell>
+        <mxCell id="46" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="22">
+          <mxGeometry as="geometry" x="779" y="434.16" width="33" height="31.68" />
+        </mxCell>
+        <mxCell id="47" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="100">
+          <mxGeometry as="geometry" x="994" y="435.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="48" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="mgmt-ssh">
+          <mxGeometry as="geometry" x="1173" y="435.6" width="96" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="49" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#EBF2F8;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="479" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="50" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Management subnet">
+          <mxGeometry as="geometry" x="62" y="488.88" width="200" height="30.24" />
+        </mxCell>
+        <mxCell id="51" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="504" />
+            <mxPoint as="targetPoint" x="414" y="504" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="52" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Web subnet">
+          <mxGeometry as="geometry" x="442" y="488.88" width="127" height="30.24" />
+        </mxCell>
+        <mxCell id="53" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="22">
+          <mxGeometry as="geometry" x="779" y="488.16" width="33" height="31.68" />
+        </mxCell>
+        <mxCell id="54" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="120">
+          <mxGeometry as="geometry" x="994" y="489.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="55" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="web-admin">
+          <mxGeometry as="geometry" x="1173" y="489.6" width="106" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="56" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#FFFFFF;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="533" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="57" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Management subnet">
+          <mxGeometry as="geometry" x="62" y="542.88" width="200" height="30.24" />
+        </mxCell>
+        <mxCell id="58" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="558" />
+            <mxPoint as="targetPoint" x="414" y="558" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="59" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Application subnet">
+          <mxGeometry as="geometry" x="442" y="542.88" width="197" height="30.24" />
+        </mxCell>
+        <mxCell id="60" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="22">
+          <mxGeometry as="geometry" x="779" y="542.16" width="33" height="31.68" />
+        </mxCell>
+        <mxCell id="61" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="120">
+          <mxGeometry as="geometry" x="994" y="543.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="app-admin">
+          <mxGeometry as="geometry" x="1173" y="543.6" width="103" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="63" parent="1" style="rounded=1;arcSize=12;absoluteArcSize=1;fillColor=#EBF2F8;strokeColor=none;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="587" width="1360" height="50" />
+        </mxCell>
+        <mxCell id="64" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Management subnet">
+          <mxGeometry as="geometry" x="62" y="596.88" width="200" height="30.24" />
+        </mxCell>
+        <mxCell id="65" parent="1" style="endArrow=block;endFill=1;strokeColor=#007663;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="612" />
+            <mxPoint as="targetPoint" x="414" y="612" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="66" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#14364C;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Database subnet">
+          <mxGeometry as="geometry" x="442" y="596.88" width="177" height="30.24" />
+        </mxCell>
+        <mxCell id="67" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="22">
+          <mxGeometry as="geometry" x="779" y="596.16" width="33" height="31.68" />
+        </mxCell>
+        <mxCell id="68" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="120">
+          <mxGeometry as="geometry" x="994" y="597.6" width="42" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="69" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="db-admin">
+          <mxGeometry as="geometry" x="1173" y="597.6" width="92" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="70" parent="1" style="rounded=1;arcSize=22;absoluteArcSize=1;fillColor=#FFF1F1;strokeColor=#E8A7AD;strokeWidth=2;dashed=0;dashPattern=4 3;" vertex="1" value="">
+          <mxGeometry as="geometry" x="40" y="662" width="1360" height="77" />
+        </mxCell>
+        <mxCell id="71" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=21;fontColor=#AD3241;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Other inbound traffic">
+          <mxGeometry as="geometry" x="62" y="684.88" width="217" height="30.24" />
+        </mxCell>
+        <mxCell id="72" parent="1" style="endArrow=none;endFill=1;strokeColor=#AD3241;strokeWidth=3;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="310" y="700" />
+            <mxPoint as="targetPoint" x="401" y="700" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="73" parent="1" style="endArrow=none;endFill=1;strokeColor=#AD3241;strokeWidth=4;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="401" y="687" />
+            <mxPoint as="targetPoint" x="401" y="713" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="74" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#AD3241;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="All four NSGs">
+          <mxGeometry as="geometry" x="442" y="685.6" width="139" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="75" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#AD3241;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Any protocol">
+          <mxGeometry as="geometry" x="779" y="685.6" width="132" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="76" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#AD3241;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="4000">
+          <mxGeometry as="geometry" x="994" y="685.6" width="53" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="77" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#AD3241;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="deny-other-inbound">
+          <mxGeometry as="geometry" x="1173" y="685.6" width="197" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="78" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#AD3241;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Blocked examples">
+          <mxGeometry as="geometry" x="44" y="762.6" width="183" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="79" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Web to database on 5432     /     Internet to application on 8080     /     Untrusted SSH to management">
+          <mxGeometry as="geometry" x="247" y="762.6" width="907" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="80" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=20;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="Private endpoint">
+          <mxGeometry as="geometry" x="44" y="794.6" width="165" height="28.799999999999997" />
+        </mxCell>
+        <mxCell id="81" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#14364C;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="VM to Blob uses HTTPS on 443. Endpoint network policies are disabled, so this path has no inbound NSG rule.">
+          <mxGeometry as="geometry" x="247" y="795.32" width="944" height="27.36" />
+        </mxCell>
+        <mxCell id="82" parent="1" style="endArrow=none;endFill=1;strokeColor=#C2D5E2;strokeWidth=2;rounded=0;dashed=0;dashPattern=3 2;html=0;" edge="1" value="">
+          <mxGeometry as="geometry" relative="1">
+            <mxPoint as="sourcePoint" x="42" y="831" />
+            <mxPoint as="targetPoint" x="1398" y="831" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="83" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=19;fontColor=#476278;fontStyle=0;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="NSGs are stateful. The rules describe permitted connections, even where a subnet has no listening service.">
+          <mxGeometry as="geometry" x="44" y="850.32" width="911" height="27.36" />
+        </mxCell>
+        <mxCell id="84" parent="1" style="text;html=0;whiteSpace=nowrap;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#007663;fontStyle=1;spacing=0;spacingLeft=0;spacingRight=0;" vertex="1" value="EAST US 2     /     23 DEC 2026">
+          <mxGeometry as="geometry" x="1174" y="853.2" width="222" height="21.599999999999998" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
